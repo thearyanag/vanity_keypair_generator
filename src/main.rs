@@ -33,6 +33,7 @@ impl Iterator for ConditionalIter {
 #[tokio::main]
 async fn main() {
     let target_prefix = "SendA1";
+    let target_prefix_lower = target_prefix.to_ascii_lowercase();
     let output_file = "vanity_keypair.txt";
 
     // 🧠 start parallel keypair gen using Rayon
@@ -58,7 +59,7 @@ async fn main() {
             let kp = Keypair::new();
             let pubkey = kp.pubkey().to_string();
 
-            if pubkey.starts_with(target_prefix) {
+            if pubkey.to_ascii_lowercase().starts_with(&target_prefix_lower) {
                 found.store(true, Ordering::SeqCst);
                 println!("🎯 Found! => {}", pubkey);
 
